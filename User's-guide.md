@@ -73,7 +73,7 @@ ReadPayload generates a payload to read a null-terminated string (%s) at a given
 Constructor:
 * ```address``` (int): The address where you want to read
 
-generate method parameters:
+```generate``` method parameters:
 * ```settings``` (PayloadSettings): The payload settings
 * ```start_len``` (int): The length of already printed data
 
@@ -82,3 +82,27 @@ Example:
 p = ReadPayload(0xdeadbeef)
 sys.stdout.buffer.write(b'42' + p.generate(settings, start_len=2))
 ```
+
+### formatstring.payloads.WritePayload
+
+WritePayload generates a payload to write bytes at given addresses.
+
+Constructor: no parameter.
+
+```__setitem__``` method parameters:
+* ```address``` (int): The address where you want to write
+* ```value``` (bytes): The set of bytes you want to write
+
+```generate``` method parameters:
+* ```settings``` (PayloadSettings): The payload settings
+* ```start_len``` (int): The length of already printed data
+
+Example:
+```python
+p = WritePayload()
+p[0x8049790] = b'/bin/sh\x00'
+p[0x80497a8] = struct.pack('@I', 0x01020304) + struct.pack('@I', 0x05060708) # you can write a ROP chain!
+sys.stdout.buffer.write(p.generate(settings))
+```
+
+**Note**: the ```generate``` method can raise a ```ForbiddenByteException``` exception if the library is unable to generate a payload without a forbidden byte.
