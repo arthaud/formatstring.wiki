@@ -106,3 +106,34 @@ sys.stdout.buffer.write(p.generate(settings))
 ```
 
 **Note**: the ```generate``` method can raise a ```ForbiddenByteException``` exception if the library is unable to generate a payload without a forbidden byte.
+
+## Architectures
+
+The ```formatstring.architectures``` module allows you to specify an architecture to ```PayloadSettings```.
+
+### formatstring.architectures.Architecture
+
+Define an architecture.
+
+Constructor parameters:
+* ```name``` (str): The architecture name
+* ```bits``` (int): The number of bits (8, 16, 32, 64, ...)
+* ```endian``` (str): Specify the endianness ('little' or 'big')
+
+## Already defined architectures
+
+Here is the set of already defined architectures:
+x86_32, x86_64, aarch64, alpha, avr, amd64, arm, cris, i386, ia64, m68k, mips, mips64, msp430, powerpc, powerpc64, s390, sparc, sparc64, thumb, vax
+
+## formatstring.architectures.local_arch
+
+```local_arch``` returns the architecture of your computer.
+
+## formatstring.architectures.binary_arch
+
+```binary_arch``` returns the architecture used by a binary file, given the path to the file
+
+Example:
+```python
+settings = PayloadSettings(offset=4, arch=binary_arch('/bin/ls'))
+```
