@@ -53,3 +53,32 @@ sys.stdout.buffer.write(p.generate(settings))
 ### formatstring.payloads.PayloadSettings
 
 PayloadSettings is the object holding the settings of your format string vulnerability.
+
+Attributes:
+* ```offset``` (int): The offset of your buffer
+* ```padding``` (int): The padding, if you need one (default: 0)
+* ```arch``` (Architecture): The architecture (default: your computer architecture). See formatstring.architectures for more information.
+* ```forbidden_bytes``` (bytes): The bytes to avoid (default: empty)
+* ```padding_byte``` (bytes): The byte use for padding (default: None)
+
+Example:
+```python
+settings = PayloadSettings(offset=8, padding=3, arch=x86_64, forbidden_bytes=b'\x00\n')
+```
+
+### formatstring.payloads.ReadPayload
+
+ReadPayload generates a payload to read a null-terminated string (%s) at a given address.
+
+Constructor:
+* ```address``` (int): The address where you want to read
+
+generate method parameters:
+* ```settings``` (PayloadSettings): The payload settings
+* ```start_len``` (int): The length of already printed data
+
+Example:
+```python
+p = ReadPayload(0xdeadbeef)
+sys.stdout.buffer.write(b'42' + p.generate(settings, start_len=2))
+```
